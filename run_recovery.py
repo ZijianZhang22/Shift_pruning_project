@@ -78,7 +78,7 @@ def score_metrics(x,y):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--inputs',required=True); p.add_argument('--out',required=True)
-    p.add_argument('--stage',choices=['all','base','gate','custom'],default='all')
+    p.add_argument('--stage',choices=['all','base','gate','custom','cross'],default='all')
     p.add_argument('--masks',nargs='+',choices=MASKS); p.add_argument('--steps',type=int,default=400)
     p.add_argument('--test-limit',type=int,default=600); p.add_argument('--dry-run',action='store_true')
     a=p.parse_args(); assert a.steps>0 and 1<=a.test_limit<=600
@@ -95,6 +95,12 @@ def main():
         if a.stage in ('base','all'): plan.append((name,'base'))
         if a.stage=='all' or (a.stage=='gate' and name=='gate_taylor') or (a.stage=='custom' and name!='gate_taylor'):
             plan.extend((name,k) for k in EXTRA.get(name,[]))
+    if a.stage=='cross':
+        expected='2360e81342c6e896dc5f6f44484bfa6e25bc386f922c2efc5ac953a609eb07d1'
+        assert hashlib.sha256(Path(a.inputs).read_bytes()).hexdigest()==expected, 'Cross arms require the original Fresh400 archive bytes'
+        assert a.steps==400 and a.test_limit==600, 'Cross arms must match the original training budget and test set'
+        assert set(selected)=={'sap_mse','sap_pca','sap_fisher'}, 'Cross stage requires exactly the three SAP masks'
+        plan=[('sap_mse','pca'),('sap_mse','fisher'),('sap_pca','mse'),('sap_pca','fisher'),('sap_fisher','mse'),('sap_fisher','pca')]
     print('PLAN',plan,'optimizer steps',len(plan)*a.steps,flush=True)
     if a.dry_run:return
     assert torch.cuda.is_available() and torch.cuda.is_bf16_supported(),'BF16 GPU required'
