@@ -14,8 +14,8 @@ MODEL='Qwen/Qwen2.5-1.5B'
 REV='8faed761d45a263340a0528343f099c05c9a4323'
 DATA_REV='c30699e8356da336a370243923dbaf21066bb9fe'
 LAYERS=[6,13,20,26]
-MASKS=['early_group','recent_group','gate_taylor','sap_mse','sap_pca','sap_fisher','joint_mse','joint_subspace','sequential_subspace']
-EXTRA={'gate_taylor':['mse','pca','fisher'],'sap_mse':['mse'],'sap_pca':['pca'],'sap_fisher':['fisher'],'joint_mse':['mse'],'joint_subspace':['pca'],'sequential_subspace':['pca']}
+MASKS=['early_group','repo_group_matched','recent_group','gate_taylor','sap_mse','sap_pca','sap_fisher','joint_mse','joint_subspace','sequential_subspace']
+EXTRA={'early_group':['mse','pca','fisher'],'repo_group_matched':['mse','pca','fisher'],'gate_taylor':['mse','pca','fisher'],'sap_mse':['mse'],'sap_pca':['pca'],'sap_fisher':['fisher'],'joint_mse':['mse'],'joint_subspace':['pca'],'sequential_subspace':['pca']}
 
 def seed():
     random.seed(42); np.random.seed(42); torch.manual_seed(42); torch.cuda.manual_seed_all(42)
