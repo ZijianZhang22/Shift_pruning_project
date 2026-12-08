@@ -84,11 +84,14 @@ def main():
     a=p.parse_args(); assert a.steps>0 and 1<=a.test_limit<=600
     archive=json.load(gzip.open(a.inputs,'rt'))
     masks=archive['masks']
-    for name in MASKS:
+    assert masks and set(masks).issubset(MASKS), 'Unknown or empty mask bundle'
+    selected=a.masks or list(masks)
+    assert set(selected).issubset(masks), 'Requested mask absent from input bundle'
+    for name in masks:
         assert len(masks[name])==28 and all(len(k)==7168 and len(set(k))==7168 and min(k)>=0 and max(k)<8960 for k in masks[name]),name
-    assert len({hashlib.sha256(json.dumps(masks[n]).encode()).hexdigest() for n in MASKS})==9
+    assert len({hashlib.sha256(json.dumps(masks[n]).encode()).hexdigest() for n in masks})==len(masks)
     plan=[]
-    for name in a.masks or MASKS:
+    for name in selected:
         if a.stage in ('base','all'): plan.append((name,'base'))
         if a.stage=='all' or (a.stage=='gate' and name=='gate_taylor') or (a.stage=='custom' and name!='gate_taylor'):
             plan.extend((name,k) for k in EXTRA.get(name,[]))
@@ -138,8 +141,11 @@ def main():
                 for k in layers:states[k].append(h[k].float().cpu())
         return torch.stack(ch),{k:torch.stack(v) for k,v in states.items()},logits
     tc,th,_=cache(train,LAYERS)
-    old=torch.tensor(archive['teacher_choice'])
-    write_json(out/'reproduction_audit.json',dict(train_length_matches=tm,val_length_matches=vm,teacher_probability_mae=float((tc.softmax(-1)-old.softmax(-1)).abs().mean()),teacher_argmax_agreement=float((tc.argmax(-1)==old.argmax(-1)).float().mean())))
+    audit=dict(train_length_matches=tm,val_length_matches=vm,input_mode=archive.get('input_mode','historical'))
+    if 'teacher_choice' in archive:
+        old=torch.tensor(archive['teacher_choice'])
+        audit.update(teacher_probability_mae=float((tc.softmax(-1)-old.softmax(-1)).abs().mean()),teacher_argmax_agreement=float((tc.argmax(-1)==old.argmax(-1)).float().mean()))
+    write_json(out/'reproduction_audit.json',audit)
     # Fixed teacher PCA basis and diagonal choice-task Fisher, fit only on training rows.
     basis={}; fisher={}
     for k in LAYERS:
