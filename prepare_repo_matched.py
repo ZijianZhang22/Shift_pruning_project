@@ -18,8 +18,13 @@ def main():
     p.add_argument("--historical-mask",default=None)
     a=p.parse_args()
     raw=Path(a.inputs).read_bytes()
-    assert hashlib.sha256(raw).hexdigest()==EXPECTED, "Input is not the exact completed Fresh400 bundle"
+    actual_sha=hashlib.sha256(raw).hexdigest()
     archive=json.loads(gzip.decompress(raw))
+    lock=json.loads(Path(__file__).with_name("fresh_data_lock.json").read_text())
+    def digest(x):return hashlib.sha256(json.dumps(x,sort_keys=True,separators=(",",":"),ensure_ascii=True).encode()).hexdigest()
+    assert digest(archive["test"])==lock["test_sha256"],"Test prompts, labels or order differ from Fresh400"
+    assert digest(archive["mc"])==lock["mc_sha256"],"Training or validation manifest differs from Fresh400"
+    print("Exact Fresh400 test and train/validation semantic hashes verified",flush=True)
     assert len(archive["test"])==600 and len(archive["mc"]["train"])==1024 and len(archive["mc"]["validation"])==128
     assert archive["calibration_count"]==32
     name="early_group" if a.historical_mask else "repo_group_matched"
@@ -85,8 +90,9 @@ def main():
     assert len(mask)==28 and all(len(k)==7168 and len(set(k))==7168 and min(k)>=0 and max(k)<8960 for k in mask)
     # Keep original masks in bundle so results can be checked against identical input data.
     archive["masks"][name]=mask
-    archive["method_notes"][name]=note
+    archive.setdefault("method_notes",{})[name]=note
     archive["parent_sha256"]=EXPECTED
+    archive["actual_source_sha256"]=actual_sha
     archive["input_mode"]="repo_group_controlled_v1"
     path=Path(a.out);path.parent.mkdir(parents=True,exist_ok=True)
     tmp=path.with_suffix(".tmp")
