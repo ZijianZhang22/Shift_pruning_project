@@ -1,0 +1,13 @@
+{
+  "original_archive_sha256": "2360e81342c6e896dc5f6f44484bfa6e25bc386f922c2efc5ac953a609eb07d1",
+  "test_sha256": "a8bb0118919cc19485f00ef341cbc46686c679abe1b1221a6860ee4977ef0c35",
+  "mc_sha256": "e3d74b4a8cd82724a9f554e78087a3996102ade08a2ca1e663cc49e78136079b",
+  "test_count": 600,
+  "train_count": 1024,
+  "validation_count": 128,
+  "calibration_count": 32,
+  "seed": 42,
+  "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "dataset_revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+  "hash_format": "json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=True), UTF-8"
+}
