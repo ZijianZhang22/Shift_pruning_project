@@ -20,7 +20,7 @@ from data import (QWEN_SMALL,SMALL_REV,fresh_archive,mmlu_rows,ood_rows,digest,r
 from pruning import PRUNERS,validate,rank_fusion,group_taylor
 from metrics import score_metrics,check_equivalence
 
-MODELS={"qwen15":QWEN_SMALL,"qwen8":"Qwen/Qwen3-8B-Base","llama8":"meta-llama/Llama-3.1-8B"}
+MODELS={"qwen15":QWEN_SMALL,"qwen8":"Qwen/Qwen3-8B-Base","llama8":"meta-llama/Llama-3.1-8B","llama3":"meta-llama/Llama-3.2-3B"}
 RECOVERIES=["base","mse","pca","fisher"]
 LORA_TARGETS=["q_proj","v_proj","gate_proj","up_proj","down_proj"]
 
