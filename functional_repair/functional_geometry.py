@@ -34,7 +34,15 @@ def factorize(C,B,F,k,damp_x,damp_f,use_fisher=True):
     L,s,R=svd(A@B@Z,full_matrices=False,check_finite=False,lapack_driver="gesdd")
     V=A@L[:,:k]; U=Z@R[:k].T
     K=-np.diag(s[:k])
-    return V,U,K,dict(damp_x=dx,damp_f=df,singular_values=s[:k].tolist())
+    # Exact gain in the damped, separable quadratic only; useful for rank
+    # budget diagnostics. Not a prediction of actual accuracy or nonlinear KL.
+    total=float(.5*np.sum(s*s))
+    gains={str(j):float(.5*np.sum(s[:j]**2)) for j in sorted(set(
+           [min(i,len(s)) for i in (1,2,4,8,16,32,64,k)]))}
+    return V,U,K,dict(damp_x=dx,damp_f=df,singular_values=s[:k].tolist(),
+                      separable_total_predicted_gain=total,
+                      separable_rank_predicted_gain=gains,
+                      rank_gain_fraction=(gains[str(k)]/total if total>0 else 0.))
 
 def signed_ridge(C,M,S,k,ridge):
     # Same all-token calibration, SSR direction + regression in shared features.
