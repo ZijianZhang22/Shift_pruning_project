@@ -4,21 +4,22 @@ Extends the controlled Fresh400 and previous GroupTaylor OOD experiment.
 No SSR, DFSR, LM Fisher or other new repair method. The five reproducible
 controlled masks are crossed with all four original recovery objectives.
 Per model: 20 recovered arms, 5 pruned arms, 1 dense arm = 26 test states.
-Across all three: 60 LoRA fits (24,000 optimizer steps, minus verified
-reused adapters), 78 evaluated states. This is a substantial experiment.
+Across all four: 80 LoRA fits (32,000 optimizer steps, minus verified
+reused adapters), 104 evaluated states. This is a substantial experiment.
 
 | alias | base checkpoint | default FFN channels |
 |---|---|---|
 | qwen15 | Qwen/Qwen2.5-1.5B, original revision | 8960 -> 7168 |
 | qwen8 | Qwen/Qwen3-8B-Base, 36 layers | 12288 -> 9856 |
 | llama8 | meta-llama/Llama-3.1-8B, 32 layers | 14336 -> 11520 |
+| llama3 | meta-llama/Llama-3.2-3B, 28 layers | 8192 -> 6528 |
 
-The two larger models are pretrained base, not instruction-tuned variants;
-same nominal scale across families. Snapshot the Hugging Face commit
+All checkpoints are pretrained base, not instruction-tuned variants.
+The two 8B models match nominal scale across families; Llama 3.2 3B adds a lower-cost family/scale comparison. Snapshot the Hugging Face commit
 revision on first run and lock thereafter. Default 20% FFN channel pruning
-rounded to nearest 128 (actual ~20%, 19.79%, 19.64%); not 20% overall
+rounded to nearest 128 (actual ~20%, 19.79%, 19.64%, 20.31%); not 20% overall
 parameter pruning. Relative-depth shift layers: [6,13,20,26], [8,17,26,34],
-[7,15,23,30], zero-based.
+[7,15,23,30], [6,13,20,26], zero-based.
 
 ## RunPod: existing small model
 
@@ -86,6 +87,16 @@ if using the same GPU, or on another Pod.
     huggingface-cli login
     nohup bash ood_factorial/run.sh --model llama8 --out /workspace/ood_factorial_llama8 --gradient-checkpointing > /workspace/ood_factorial_llama8.log 2>&1 &
     echo $!
+
+Llama 3.2 3B: obtain access at https://huggingface.co/meta-llama/Llama-3.2-3B and authenticate locally with the same Hugging Face account. Use the large-model environment (do not need to create it again), and run:
+
+    source /workspace/venvs/factorial-large/bin/activate
+    cd /workspace/Shift_pruning_project
+    git pull
+    nohup bash ood_factorial/run.sh --model llama3 --out /workspace/ood_factorial_llama3 --gradient-checkpointing > /workspace/ood_factorial_llama3.log 2>&1 &
+    echo $!
+
+All 20 recovery arms, 5 pruning-only models and dense use the same locked data and evaluation as the other checkpoints. This is a separate output directory; no weights or masks are shared between Llama 3B and 8B.
 
 Optional pre-specified smaller pilot on new model:
 
@@ -163,7 +174,7 @@ no multiple comparison correction. Compare only complete requested arms.
 Merge outputs and generate absolute/gain heatmaps (after copying to one
 machine):
 
-    python ood_factorial/combine.py /workspace/ood_factorial_qwen15 /workspace/ood_factorial_qwen8 /workspace/ood_factorial_llama8 --out /workspace/ood_factorial_combined
+    python ood_factorial/combine.py /workspace/ood_factorial_qwen15 /workspace/ood_factorial_qwen8 /workspace/ood_factorial_llama8 /workspace/ood_factorial_llama3 --out /workspace/ood_factorial_combined
 
 Package each completed model separately (keep adapters, .pt caches on Pod
 if needing resume). Example:
@@ -171,6 +182,6 @@ if needing resume). Example:
     cd /workspace
     tar --exclude='*.pt' --exclude='*.safetensors' --exclude='*.bin' -czf ood_factorial_qwen8_analysis.tar.gz ood_factorial_qwen8 ood_factorial_qwen8.log
 
-Change names to qwen15/llama8 for other runs. Options before arguments.
+Change names to qwen15/llama8/llama3 for other runs. Options before arguments.
 Local checks: syntax, synthetic plots. Actual CUDA integration, new model
 downloads and VRAM unverified.
