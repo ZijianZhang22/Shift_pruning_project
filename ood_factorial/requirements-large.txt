@@ -1,0 +1,15 @@
+# Use a separate virtual environment with CUDA PyTorch already installed.
+transformers==4.52.4
+peft==0.15.2
+accelerate==1.7.0
+huggingface-hub==0.33.4
+datasets==3.1.0
+numpy==1.26.4
+pyarrow==18.1.0
+torch-pruning==1.6.1
+sentencepiece
+protobuf
+pandas
+scipy
+matplotlib
+tqdm
