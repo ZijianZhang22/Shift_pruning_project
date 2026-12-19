@@ -87,7 +87,11 @@ tr(B^T W)+0.5 tr(W^T C W F). Let T=C^{-1/2} B F^{-1/2},
 T_k=L_k diag(sigma) R_k^T, then
 W=-C^{-1/2} T_k F^{-1/2}. This is the exact rank-k minimizer of the
 specified damped separable quadratic (Eckart-Young), NOT the exact
-optimal network repair. This uses existing natural-gradient, K-FAC and
+optimal network repair. Its optimal predicted gain at rank k is
+0.5 sum_{i<=k} sigma_i^2; fit_audit.json records the gain spectrum at
+multiple ranks and fraction of separable-quadratic gain captured. This
+can motivate future layer/rank-budget allocation, but is not yet a
+validated predictor of held-out performance. This uses existing natural-gradient, K-FAC and
 weighted low-rank optimization ideas.
 
 Write W=V K U^T with V=C^{-1/2}L_k, U=F^{-1/2}R_k. For each context,
