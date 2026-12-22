@@ -104,12 +104,17 @@ Each SwiGLU FFN is pruned by removing coupled channels from the gate and up proj
 
 Group Taylor uses Torch-Pruning's coupled group importance. Gate Taylor uses the first-order activation–gradient contribution. SAP-Fisher combines two per-layer channel ranks:
 
-```math
-s_{\mathrm{SAP-Fisher}}(j)=
-\operatorname{rank}(t_j)+\operatorname{rank}(f_j),
-\quad t_j=\sum_i\left|\sum_{b,q}a_{i,b,q,j}g_{i,b,q,j}\right|,
-\quad f_j=\sum_{i,b,q}(a_{i,b,q,j}g_{i,b,q,j})^2.
-```
+$
+s_{\mathrm{SAP-Fisher}}(j)=\mathrm{rank}(t_j)+\mathrm{rank}(f_j)
+$
+
+$
+t_j=\sum_i\left|\sum_{b,q}a_{i,b,q,j}g_{i,b,q,j}\right|
+$
+
+$
+f_j=\sum_{i,b,q}(a_{i,b,q,j}g_{i,b,q,j})^2
+$
 
 Here ranks are normalized within each layer, $a$ is the FFN intermediate activation, and $g$ is its gradient with respect to the MMLU four-choice cross-entropy. The highest-ranked channels are retained. SAP-MSE and SAP-PCA replace the second rank with activation-energy-weighted down-projection energy or its leading weight-space directions.
 
@@ -117,12 +122,11 @@ Here ranks are normalized within each layer, $a$ is the FFN intermediate activat
 
 Standard recovery trains LoRA adapters on MMLU with a choice-level CE and distillation objective. Fisher recovery adds the normalized diagonal-Fisher-weighted hidden-state error:
 
-```math
-\mathcal L=\mathcal L_{\rm CE}
-+0.25\mathcal L_{\rm choice\text{-}KD,\,T=2}
-+\lambda\mathcal L_{\rm shift},
-\qquad \lambda=0\;\text{(standard)},\;0.1\;\text{(Fisher)}.
-```
+$
+\mathcal{L}=\mathcal{L}_{\mathrm{CE}}+0.25\mathcal{L}_{\mathrm{KD}}+\lambda\mathcal{L}_{\mathrm{shift}}
+$
+
+The choice-level KD temperature is $T=2$. The shift weight is $\lambda=0$ for standard recovery and $\lambda=0.1$ for Fisher recovery.
 
 The Fisher weights are mean squared gradients of the dense teacher's MMLU choice CE with respect to the final prompt-token hidden states, estimated from the first 128 recovery-training samples and normalized per layer. The weighted squared teacher–student error is normalized by teacher energy, then averaged over four selected layers. Recovery uses 400 optimizer steps with two examples per step, a 1,024-example training pool, LoRA rank 16 and alpha 32.
 
