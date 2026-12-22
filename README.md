@@ -104,17 +104,17 @@ Each SwiGLU FFN is pruned by removing coupled channels from the gate and up proj
 
 Group Taylor uses Torch-Pruning's coupled group importance. Gate Taylor uses the first-order activation–gradient contribution. SAP-Fisher combines two per-layer channel ranks:
 
-$
+$$
 s_{\mathrm{SAP-Fisher}}(j)=\mathrm{rank}(t_j)+\mathrm{rank}(f_j)
-$
+$$
 
-$
+$$
 t_j=\sum_i\left|\sum_{b,q}a_{i,b,q,j}g_{i,b,q,j}\right|
-$
+$$
 
-$
+$$
 f_j=\sum_{i,b,q}(a_{i,b,q,j}g_{i,b,q,j})^2
-$
+$$
 
 Here ranks are normalized within each layer, $a$ is the FFN intermediate activation, and $g$ is its gradient with respect to the MMLU four-choice cross-entropy. The highest-ranked channels are retained. SAP-MSE and SAP-PCA replace the second rank with activation-energy-weighted down-projection energy or its leading weight-space directions.
 
@@ -122,9 +122,9 @@ Here ranks are normalized within each layer, $a$ is the FFN intermediate activat
 
 Standard recovery trains LoRA adapters on MMLU with a choice-level CE and distillation objective. Fisher recovery adds the normalized diagonal-Fisher-weighted hidden-state error:
 
-$
+$$
 \mathcal{L}=\mathcal{L}_{\mathrm{CE}}+0.25\mathcal{L}_{\mathrm{KD}}+\lambda\mathcal{L}_{\mathrm{shift}}
-$
+$$
 
 The choice-level KD temperature is $T=2$. The shift weight is $\lambda=0$ for standard recovery and $\lambda=0.1$ for Fisher recovery.
 
