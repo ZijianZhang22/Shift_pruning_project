@@ -1,0 +1,8 @@
+{
+  "mmlu_rows_sha256": "5049eddc9f77f17f1270fee1750a153d4dfcc291b7d01990e9afb8bb468c1c79",
+  "mask_file_sha256": "1717aa09b3d2084febed06d4eb66a695db42bcd96c63eeaf606d0ab090890518",
+  "mask_semantic_sha": {
+    "sap_fisher": "9e4c5aab8c90fe1cb1b3e43bbcd68665d9efd7e4496712cc3bff8308b5bd3057",
+    "repo_group_matched": "c7f538a7e07f59f94a83a38119f0ba16644ce32527b6761f9a4b4268c29b7785"
+  }
+}

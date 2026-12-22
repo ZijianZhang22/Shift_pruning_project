@@ -1,0 +1,10 @@
+model,baseline,target,task,metric,n,gain_pp,ci_low,ci_high,mcnemar_p
+Qwen/Qwen2.5-1.5B,sap_fisher/pruned,sap_fisher/base,mmlu,correct,600,5.0,1.5,8.666666666666668,0.006831631268294236
+Qwen/Qwen2.5-1.5B,sap_fisher/pruned,sap_fisher/base,hellaswag,correct_norm,1000,1.0999999999999999,0.2,2.0,0.02660369873046875
+Qwen/Qwen2.5-1.5B,sap_fisher/pruned,sap_fisher/base,piqa,correct_norm,1838,0.0544069640914037,-0.5984766050054406,0.7072905331882481,1.0
+Qwen/Qwen2.5-1.5B,sap_fisher/pruned,sap_fisher/fisher,mmlu,correct,600,4.5,0.8333333333333334,8.166666666666666,0.01869342540925406
+Qwen/Qwen2.5-1.5B,sap_fisher/pruned,sap_fisher/fisher,hellaswag,correct_norm,1000,0.7000000000000001,-0.2,1.7000000000000002,0.2295229434967041
+Qwen/Qwen2.5-1.5B,sap_fisher/pruned,sap_fisher/fisher,piqa,correct_norm,1838,-0.6528835690968444,-1.3057671381936888,-0.0544069640914037,0.05761267291381955
+Qwen/Qwen2.5-1.5B,sap_fisher/base,sap_fisher/fisher,mmlu,correct,600,-0.5,-2.5,1.5,0.735878800856881
+Qwen/Qwen2.5-1.5B,sap_fisher/base,sap_fisher/fisher,hellaswag,correct_norm,1000,-0.4,-1.2,0.4,0.454498291015625
+Qwen/Qwen2.5-1.5B,sap_fisher/base,sap_fisher/fisher,piqa,correct_norm,1838,-0.7072905331882481,-1.3057671381936888,-0.1632208922742111,0.0241195447742939

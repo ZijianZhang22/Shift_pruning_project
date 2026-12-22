@@ -1,0 +1,38 @@
+# Python / environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.ipynb_checkpoints/
+
+# Local credentials and model caches
+.hf/
+.cache/
+.huggingface/
+wandb/
+runs/
+checkpoints/
+adapters/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.npz
+
+# Run outputs / archives (keep the committed Fresh400 archive tracked)
+*.log
+*.pid
+*.tar.gz
+*.zip
+output/
+outputs/
+
+# Desktop metadata
+.DS_Store
+Thumbs.db

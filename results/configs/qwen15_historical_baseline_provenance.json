@@ -1,0 +1,14 @@
+{
+  "source_archive": "ood_fisher_analysis.tar.gz",
+  "source_path": "ood_fisher_run/ood/comparison.csv",
+  "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "mask_sha256": "dcc25e9c94b15cf9df6405675b39352541194b87a4c63e8e43439959699e7219",
+  "original_ood_manifest_sha256": "634072d5b7be9e409904dbbecb047d6f886248088c0d4b3eae1104d1467e9be5",
+  "historical_rows": [
+    "dense",
+    "repo_group_matched/pruned",
+    "repo_group_matched/base",
+    "repo_group_matched/fisher"
+  ],
+  "note": "Historical aggregate rows only; cross-mask paired significance needs original question/window data. New SAP-Fisher arms may be retrained on this Pod. No old result was re-evaluated."
+}

@@ -1,0 +1,7 @@
+{
+  "mmlu_rows_sha256": "08f2a41ae873cf0c6c76ca8f15d8616bc4d2b4517869763880e2ff06d6049407",
+  "mask_file_sha256": "1d8858f2dcb3e6f8baecde068a47eb07ae136a89b2b9d98eb24dd3fa328547cf",
+  "mask_semantic_sha": {
+    "sap_fisher": "86b1bb4a9a88c533996e63f9c5a40e0e363dbf7d0988bbe42cbc6ce8ca7a7ebb"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model": "Qwen/Qwen3-8B-Base",
+  "revision": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
+  "pca_n": 256,
+  "pca_ranks": [
+    8,
+    16,
+    32
+  ],
+  "pca": "centered residual-stream hidden states at final probe token; equal-size held-out probes; descriptive",
+  "gradient_n": 128,
+  "gradient_rank": 16,
+  "gradient": "uncentered row-normalized gradients from train calibration; diagonal Fisher from raw squared gradients",
+  "gradient_source": "new_qwen8",
+  "note": "Representation and gradient diagnostics use different input protocols; overlap is descriptive, not causal. Same-layer only, no cross-model coordinate alignment."
+}

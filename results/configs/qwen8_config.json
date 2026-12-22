@@ -1,0 +1,41 @@
+{
+  "model": "Qwen/Qwen3-8B-Base",
+  "revision": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
+  "layers": 36,
+  "width": 12288,
+  "keep": 9856,
+  "ratio_requested": 0.2,
+  "ratio_actual": 0.19791666666666663,
+  "align": 128,
+  "anchor_layers": [
+    8,
+    17,
+    26,
+    34
+  ],
+  "steps": 400,
+  "seed": 42,
+  "group_chunk": 8,
+  "gradient_checkpointing": true,
+  "batch_size": 2,
+  "logit_chunk": 32,
+  "context": 1024,
+  "stride": 512,
+  "torch": "2.8.0+cu128",
+  "transformers": "4.52.4",
+  "peft": "0.15.2",
+  "shift_metric": "gram_top32_equivalent_to_svd",
+  "fresh_lock": {
+    "original_archive_sha256": "2360e81342c6e896dc5f6f44484bfa6e25bc386f922c2efc5ac953a609eb07d1",
+    "test_sha256": "a8bb0118919cc19485f00ef341cbc46686c679abe1b1221a6860ee4977ef0c35",
+    "mc_sha256": "e3d74b4a8cd82724a9f554e78087a3996102ade08a2ca1e663cc49e78136079b",
+    "test_count": 600,
+    "train_count": 1024,
+    "validation_count": 128,
+    "calibration_count": 32,
+    "seed": 42,
+    "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "dataset_revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "hash_format": "json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=True), UTF-8"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "model": "Qwen/Qwen3-8B-Base",
+  "revision": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
+  "old_model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "n": 128,
+  "rank": 16,
+  "note": "Original train calibration semantic samples; WikiText uses native next-token boundary; trims recorded"
+}

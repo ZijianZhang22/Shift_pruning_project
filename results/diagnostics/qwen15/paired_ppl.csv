@@ -1,0 +1,4 @@
+model,baseline,target,relative_ppl_change_pct,ci_low_pct,ci_high_pct,n_tokens
+Qwen/Qwen2.5-1.5B,sap_fisher/pruned,sap_fisher/base,-1.5639042045592144,-1.7429815705905478,-1.3868235416181023,299077
+Qwen/Qwen2.5-1.5B,sap_fisher/pruned,sap_fisher/fisher,-1.070192253103718,-1.2178811715759585,-0.9196261786547577,299077
+Qwen/Qwen2.5-1.5B,sap_fisher/base,sap_fisher/fisher,0.501555803758689,0.41784398400290923,0.5976863071761074,299077
